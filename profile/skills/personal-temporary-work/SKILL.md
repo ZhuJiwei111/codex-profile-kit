@@ -10,24 +10,29 @@ only when it serves a real future workflow, not merely because reuse is possible
 For mixed work, keep the lasting behavior in its normal owner and handle the
 historical transition separately.
 
-Follow the project's scratch convention. Keep source inputs, deliverables, and
-recovery evidence distinguishable from disposable intermediates. Use a stable
-project-local location when another session or process must resume the work;
-otherwise use the smallest isolated task directory. Do not create a framework,
-manifest, ignore rule, or persistent setup merely to organize scratch.
+Put one-off scripts, inspection renders, trial exports, and rollback copies in
+`tmp/<task>/` under the task's owning workspace root from their first creation;
+follow an explicit project scratch convention when present. Use the workspace
+on the host doing the work, not an incidental shell working directory or a
+local copy of a remote research tree. Route configurable temporary outputs there;
+tool-managed caches and native job records retain their own locations and lifecycle.
+Keep source inputs, adopted deliverables, editable sources, and recovery evidence
+distinct from disposable intermediates. Do not create a framework, manifest,
+ignore rule, or persistent setup merely to organize scratch.
 
 Before editing or removing an existing artifact, establish its owner and role.
 A temporary directory may contain originals still needed by retained outputs,
 including through indexes or symlinks. Preserve those originals until their
-retained uses have been transferred and verified; the directory name alone
-does not make its contents disposable.
+retained uses have been transferred and verified; neither the directory name
+nor the filename alone makes an artifact disposable.
 Use staging, a sample, or a dry run when it reduces a concrete transition risk;
 ordinary reversible work does not need all three.
 
 Disposition of the task's temporary materials is part of completion. After
 verification, remove task-created one-off scripts, inspection outputs, and
 rollback copies when no process, unfinished recovery, or handoff still needs
-them. Do this within the task's existing authority; do not leave it as a future
+them, including temporary outputs this task wrote outside its scratch directory.
+Do this within the task's existing authority; do not leave it as a future
 cleanup suggestion or keep backups merely because a rollback was once possible.
 
 Before removal, place any necessary lasting conclusions or evidence with their

@@ -44,3 +44,37 @@ questions, sequencing only genuine dependencies. Current behavior follows
 SKILL.md: investigate facts, skip low-value questions, explain actual work,
 and reuse the authorized project card for settled research decisions. The
 earlier sequencing descriptions above are provenance, not current constraints.
+
+## 2026-11-25 practice review
+
+The cross-species design discussion `01a212dc-dea4-7800-961a-a8a174c6c8a1`
+showed useful factual investigation and consequential choices, but introduced
+costly confirmation work into the default proposal before discussing its value
+for the current performance goal. Overall evaluation tradeoffs became concrete
+later than local method choices. The final design turn improved this; unfinished
+research decisions are not evidence of failed execution.
+
+Related cleanup, paper-layout and workflow discussions showed that selecting a
+label, copying a reference, saving a card or passing an intermediate check can
+replace understanding the intended outcome. The revision makes whole-plan
+reasoning and the consequences of simpler alternatives explicit, while retaining
+grouped questions, settled decisions, current-scope limits and autonomous
+implementation. It adds no question quota, required reviewer panel, seed policy,
+research protocol or confirmation gate. Record schemas remain with project-journal.
+
+## 2026-11-25 follow-up on terminology and reopening design
+
+The user revisited `01a212dc-dea4-7800-961a-a8a174c6c8a1` alongside the restart
+chat `01a21350-0b99-7462-b1f3-d5f9cf686a79` and explicitly found the continuing
+A/B/C/D shorthand hard to follow. Definitions existed, but the same label D
+changed from positionwise base prediction to ordered sub-bin composition.
+Meaningful descriptions should carry the explanation; identifiers remain useful
+for tracing historical records and are not mechanically renamed.
+
+The revision also makes the user's right to reopen choices explicit, with the
+reset limited to the requested scope, and asks for analysis of the question at
+hand rather than only a discussion agenda. Familiar shorthand, narrow questions,
+unaffected decisions and valid authority remain usable. The restart chat did
+answer a question about discussion order, so its first roadmap alone does not
+establish a persistent failure to analyze. These are general discussion rules,
+not a mandatory method-before-evaluation research sequence.

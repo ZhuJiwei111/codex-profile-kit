@@ -45,7 +45,9 @@ curated packet. Independent reviewers start with their own context and the neces
 materials, without the implementer's reasoning or another reviewer's verdict.
 Provide requirements and evidence, not a desired conclusion. For research assignments, use the [research handoff rules](../personal-research-project/references/collaboration.md) to distinguish current decisions from historical reference configurations. For cleanup assignments, pass the actual retention and deletion authority. Use
 [personal-temporary-work](../personal-temporary-work/SKILL.md) only for task-created
-scratch; existing project materials follow the assigned project scope. Unclear
+scratch; existing project materials follow the assigned project scope. For
+research workspace cleanup, use the
+[directory organization rules](../personal-research-project/references/project-layout.md#整理已有目录). Unclear
 deletion does not block other independently authorized work.
 
 Use one writer for intersecting mutation surfaces. A worker returns unresolved choices or authority gaps to the assigning task;
@@ -63,6 +65,15 @@ For App-chat worktree setup, use the
 The main task owns scope, decisions, user interaction, intake, synthesis, and
 the final verdict. Evaluate worker evidence; do not vote by worker count or
 repeat the entire assignment after a sufficient handoff.
+
+For an authorized review, choose evidence and any division of work around the
+unresolved questions, with access to the relevant actual artifacts or original
+records. Agreement on a shared summary does not independently verify its facts;
+resolve a material evidence gap at its source rather than by adding reviewers.
+When a judgment depends on inspecting an image, rendered page, or runnable
+artifact, establish what the reviewer actually inspected or ran. A supplied
+path or available tool alone does not establish that evidence; limit acceptance
+to the supported claims and resolve any consequential gap through a capable route.
 
 At the stop condition, require the result, changed paths, checks or source
 anchors, omissions, and uncertainty. Unexpected overlap or missing authority
