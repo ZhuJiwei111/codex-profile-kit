@@ -1,4 +1,4 @@
 interface:
   display_name: "Personal Subagent Boundaries"
-  short_description: "DS execution workers and independent GPT subagents"
+  short_description: "CodeBuddy AI discussion and bounded worker delegation"
   default_prompt: "Use $personal-subagent-boundaries to delegate this one bounded worker task with an exclusive surface and stop condition."

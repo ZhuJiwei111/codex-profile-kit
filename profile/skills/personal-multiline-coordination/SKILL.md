@@ -19,9 +19,10 @@ continue, discuss decisions in, and assign later phases to. Create it with nativ
 chat tools; a managed subagent or non-interactive CLI session is not a substitute.
 A bounded GPT or CLI worker that returns results to its assigning task belongs
 to [personal-subagent-boundaries](../personal-subagent-boundaries/SKILL.md), even
-if its runtime retains a session ID. A request for independent GPT review without a requested conversation uses a
-bounded native GPT subagent; an explicit review/discussion conversation uses this
-App-chat workflow. Preserve the user's explicit model or reviewer combination.
+if its runtime retains a session ID. Without a requested App conversation,
+AI discussion and independent review follow that skill's CodeBuddy default and
+explicit native GPT exceptions. An explicit review/discussion conversation uses
+this App-chat workflow. Preserve the user's explicit model or reviewer combination.
 
 The new chat owns direct user discussion and acceptance within its assigned task.
 If the user asks it to finish one phase, discuss, and await the next instruction,

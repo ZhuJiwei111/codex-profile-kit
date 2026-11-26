@@ -1,6 +1,6 @@
 ---
 name: personal-subagent-boundaries
-description: Delegate bounded subagents or workers whose results return to the assigning task, including DS CLI execution workers and native independent GPT reviewers. Requests for 会话 or worker 会话 belong to personal-multiline-coordination, not this skill. Not for recurring monitoring.
+description: Delegate bounded workers, including CodeBuddy AI discussion and independent analysis, DS execution workers, and explicitly requested native GPT review. Requests for 会话 or worker 会话 belong to personal-multiline-coordination. Not for ordinary main-chat discussion or recurring monitoring.
 ---
 
 # Personal Subagent Boundaries
@@ -21,13 +21,24 @@ resume capability does not make the worker a user-owned conversation.
 - “派出 subagent” or “让 worker 做完交回” without a requested conversation means
   a bounded assignment. For execution work, prefer DS workers through the platform-configured CLI; native
   GPT subagents are also available when suited to the task and authorized tools.
-- For requested independent review or discussion without a named model, prefer
-  a native independent GPT subagent. “独立 GPT 审阅” uses that route unless the
-  user also asks for a conversation. This does not turn ordinary discussion
-  with the main task into permission to delegate.
-- Honor explicitly requested DS, Claude, GPT, or reviewer combinations. Never
-  add a panel by default. Choose local or remote execution from the task’s authoritative workspace and required tools, following project conventions. Use that host’s existing execution entrypoint; authentication and model configuration belong to the tool, not this skill. Do not hardcode model versions here or silently switch hosts after a failure. If the requested
-  route is unavailable, report that limitation rather than silently substituting.
+- “和 AI 讨论”, “让 AI 独立分析/审阅” and requests for several independent AI
+  reviewers use CodeBuddy CLI workers. Unless the user specifies models or a
+  count, the default panel is DS, Claude, GLM and K3.1, each in an independent
+  context. These are platform aliases; their concrete versions and interface IDs
+  belong to the platform configuration. Honor an explicit subset, combination or
+  count rather than filling it out to four; select unnamed participants from the
+  default panel to suit the task.
+- “原生 subagent” or “独立 GPT 审阅” explicitly selects native GPT subagents,
+  unless the user requests an App conversation. Generic “独立” does not select
+  that route. Ordinary “我们讨论一下” or “你分析一下” stays with the main task;
+  quoting or maintaining these rules does not launch a panel.
+- Honor the user's explicit tool/model combination and do not add reviewers to
+  it. Choose local or remote execution from the authoritative workspace, required
+  tools and project conventions. Use that host's existing entrypoint; authentication
+  and model configuration belong to the platform. Do not hardcode model versions
+  or silently switch models, hosts or worker forms after failure. Diagnose and
+  recover the authorized route where possible; report a remaining limitation
+  without substituting native GPT or presenting a partial panel as complete.
 
 Delegate only when requested or when an independent bounded line materially
 improves speed, isolation, or review quality within existing delegation authority.
@@ -41,9 +52,11 @@ adds no trial, approval or reporting step.
 Give the worker the smallest useful context: goal, concrete deliverable, actual
 `cwd`, stable input or revision, read boundary, exclusive write boundary, stop
 condition, and expected evidence. Use the minimum useful `fork_turns` or a
-curated packet. Independent reviewers start with their own context and the necessary source
-materials, without the implementer's reasoning or another reviewer's verdict.
-Provide requirements and evidence, not a desired conclusion. For research assignments, use the [research handoff rules](../personal-research-project/references/collaboration.md) to distinguish current decisions from historical reference configurations. For cleanup assignments, pass the actual retention and deletion authority. Use
+curated packet. Independent reviewers start with their own context and necessary
+source materials, without another reviewer's verdict or the main task's preferred
+conclusion. When an existing design is the review subject, provide it and its
+relevant rationale as claims to examine, not premises the reviewer must accept.
+For research assignments, use the [research handoff rules](../personal-research-project/references/collaboration.md) to distinguish current decisions from historical reference configurations. For cleanup assignments, pass the actual retention and deletion authority. Use
 [personal-temporary-work](../personal-temporary-work/SKILL.md) only for task-created
 scratch; existing project materials follow the assigned project scope. For
 research workspace cleanup, use the
@@ -81,6 +94,36 @@ returns to the main task. Delivering the result does not authorize deleting its
 evidence or archiving user-owned App chats. Runtime handles, task-created scratch
 and persistent conversation lifecycle are separate cleanup scopes.
 
+## Independent Analysis And Focused Discussion
+
+For a requested panel, first obtain independent analyses using the same core
+question, user constraints and necessary original evidence. Do not share other
+workers' answers before they form their initial judgments or preassign who must
+support or oppose the proposal. Preserve those initial results; complementary
+specialist questions can follow without replacing independent judgment.
+
+The main task checks the evidence and separates factual discrepancies, reasoning
+disagreements and preference/resource tradeoffs. Resolve discoverable facts at
+their source before turning them into debate. A shared summary or repeated model
+agreement is not independent verification of the underlying facts.
+
+For “独立分析/审阅”, synthesize the independent results and follow up on material
+disagreements when needed. For “讨论/辩论/充分论证”, also test the consequential
+arguments: give the relevant workers the strongest conflicting reasoning and
+supporting evidence, with enough context to avoid selective quotation. Ask what
+they retain or revise and why. If they agree, examine a consequential shared
+assumption or counterexample rather than manufacturing disagreement. Usually
+start with one focused exchange; continue only for unresolved issues that could
+change the decision, not to obtain unanimity or meet a round quota.
+
+Synthesize a recommendation, evidence, material remaining differences and reasons
+for accepting or rejecting proposals. Do not vote by model count or concatenate
+reports. Missing evidence remains a gap; choices of goals, preferences or major
+investment that require the user return to the user. The main task organizes
+these bounded exchanges and closes them; workers do not start peer messaging,
+ongoing progress reports or an autonomous discussion loop. Discussion does not
+authorize implementation or expand the current task.
+
 ## Execution And Observation
 
 Managed subagents use their native result and wait tools. Authorized
@@ -91,4 +134,6 @@ actual artifacts. Completion events and exit codes do not establish acceptance.
 Platform skills own connection, environment and CLI adaptation; the supervisor
 owns command observation. This skill owns the bounded assignment and handoff.
 
+When maintaining routing or discussion behavior, use the
+[acceptance scenarios](references/acceptance.md); they are not a routine task checklist.
 Read `references/source-notes.md` only when maintaining provenance.

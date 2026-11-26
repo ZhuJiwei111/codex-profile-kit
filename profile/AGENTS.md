@@ -30,7 +30,8 @@
 
 ## 协作与记录
 
-- 用户要求“派出/新建会话”或“worker 会话”时，创建可直接与用户交互的 GPT App 会话，由 personal-multiline-coordination 承接；不得替换为 subagent 或 CLI 进程。要求 subagent/worker 且未要求会话时，由 personal-subagent-boundaries 承接，结果交回主任务。执行类 worker 优先平台配置的 DS，也可按任务使用原生 GPT subagent；要求独立审阅或讨论且未指定模型时，优先原生独立 GPT subagent；明确要求会话时仍创建 App 会话。用户指定的模型或组合优先，不自动追加审阅者。
+- 用户要求“派出/新建会话”或“worker 会话”时，创建可直接与用户交互的 GPT App 会话，由 personal-multiline-coordination 承接；不得替换为 subagent 或 CLI 进程。有界 subagent/worker 由 personal-subagent-boundaries 承接，结果交回主任务；执行类 worker 优先平台配置的 DS，也可按任务使用原生 GPT subagent。
+- “和 AI 讨论”“让 AI 独立分析/审阅”默认使用 CodeBuddy CLI 独立 worker，默认模型组合与先独立分析、再针对实质分歧讨论的方法由 personal-subagent-boundaries 维护；不默认替换为原生 subagent。明确要求“原生 subagent”或“独立 GPT 审阅”时使用原生 GPT；指定模型、组合、人数与会话形式优先。“我们讨论一下”“你分析一下”不自动授权委派，也不因引用或修订这条规则就启动模型讨论。
 - 尊重用户指定的模型；未指定时按任务需要选择实际可用模型。平台别名和具体模型版本由平台配置维护。
 - 使用现有项目记录承接工作，不另建并行计划体系。默认记录已授权执行工作中的重要项目事件，沿用已有日志；没有日志时，可在已有写入授权范围内按需初始化。只读任务不写日志，普通问答、重复状态和逐条命令不记录。记录操作由 personal-project-journal 承接，不因写日志获得其他操作权限。
 - Goal 模式只在用户明确要求时启用。
