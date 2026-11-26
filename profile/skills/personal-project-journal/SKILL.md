@@ -11,7 +11,7 @@ description: Maintain project experiment, research-stage and maintenance cards, 
 
 | 内容 | 维护位置 |
 |---|---|
-| 实验目的、授权、当前交付事实、主要结果与判断 | 实验卡 |
+| 实验目的、依据与采用来源、授权、当前交付事实、主要结果与判断 | 实验卡 |
 | 跨实验的阶段问题、证据与方向判断 | S 阶段卡（可沿用已有专题页） |
 | 独立服务或维护对象的用途、入口、依赖与交付 | M 维护卡 |
 | 具体参数、逐格证据、细粒度执行状态 | 原生配置、产物与作业记录 |
@@ -20,7 +20,7 @@ description: Maintain project experiment, research-stage and maintenance cards, 
 | 重要变化、原因、教训及历史依据 | .agent/JOURNAL.md |
 | 项目特有规则或全项目综合判断 | 已有项目文档 |
 
-建卡、更新、失败、订正或收口时读 [卡片](references/cards.md)。更新项目待办、术语或事件时读 [项目记录](references/project-records.md)。保存共享材料时遵循 [写入](references/writing.md)。只读当前任务所需参考，不每次加载全部材料。
+建卡、更新、登记方法/数据等来源、失败、订正或收口时读 [卡片](references/cards.md)。更新项目待办、术语或事件时读 [项目记录](references/project-records.md)。保存共享材料时遵循 [写入](references/writing.md)。只读当前任务所需参考，不每次加载全部材料。
 
 ## 授权与已有位置
 
