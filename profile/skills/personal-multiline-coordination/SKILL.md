@@ -40,6 +40,11 @@ When assigned coordination authority, root assigns complete tasks, priorities an
 cross-task conflicts, and manages authorized task-chat lifecycles. Task owners
 independently implement, execute, repair, validate, document, commit when authorized, and close
 within the original task authority. ETA is a forecast, not a renewal quota.
+After dispatch, internal implementation, diagnostics, validation and adoption
+remain with that owner. A request to continue advancing the work does not turn
+coordination into step-by-step direction or renew approval at each milestone.
+Intervene for an actual cross-task decision, conflict or necessary wake below;
+otherwise let the owner carry the complete assignment through.
 Honor current scientific decisions and separately retained external-action boundaries. For research handoffs, use the [research collaboration rules](../personal-research-project/references/collaboration.md); an old card does not override a later user decision.
 
 ## Discover Task Creation
@@ -90,19 +95,33 @@ owns analysis/design and concrete experiment requests, not scheduling or reminde
 Use the project's existing resource arrangement for allocation, owner cards for
 authority, delivery facts and native execution pointers, and the unified TODO for
 continuing actions. Journals own consequential history; actual automation settings
-own schedules. Do not introduce a second task ledger. Ordinary assignments, requests/returns, completion, failure, ETA,
+own schedules. Coordination records hold allocations, dependencies and cross-task
+decisions; task records hold execution facts. Do not mirror task progress into a
+coordinator's table and then request messages to keep it current. Do not introduce
+a second task ledger. Ordinary assignments, requests/returns, completion, failure, ETA,
 diagnostics and Git updates go into their state owner without an automatic message.
 Read relevant changes at normal work boundaries; do not add model polling for
 routine document synchronization or duplicate state across several documents.
 
-Send one short wake only when the directly responsible recipient must take a
-specific action now and waiting for normal document reading would cause a real
-blockage, resource conflict/danger or incorrect execution. Give the state pointer
-and immediate action. Completion, failure or ETA change alone is not a reason;
+Within user-authorized messaging, send one short wake only when the directly
+responsible recipient must take a specific action now and waiting for normal document reading would cause a real
+blockage, resource conflict/danger or incorrect execution. Identify the action
+and concrete consequence of waiting; a useful suggestion or possible improvement
+alone does not meet this condition. Give the state pointer and immediate action
+directly to that owner, without routing it through root for forwarding or approval.
+Completion, failure or ETA change alone is not a reason;
 no broadcasts, contract forwarding or routine receipt/"no reply needed" status traffic.
-For a requested informational message, report submission once the native tool
-accepts it. When the user requests a receipt or an action, confirm it from the
-corresponding reply or action. Interrupt a supervisor wait only when handling
+Receiving a message creates no automatic reply obligation or permission to send
+one. Carry out authorized work and update its existing record; do not send
+"received", "adopted" or running progress back to the sender. Reply only within
+user-authorized messaging for a requested receipt, an actual decision or a
+necessary wake. A sender's request to report back is not user authorization.
+
+For a user-requested notification, report delivery once the native tool accepts
+it, without claiming adoption. Asking the recipient to read or continue does not
+by itself require a receipt. If the user requests a receipt or verified execution
+of a downstream action, confirm it from the corresponding reply or actual action.
+Interrupt a supervisor wait only when handling
 is needed now, the message remains unhandled, and there is current evidence of
 that wait. Follow the supervisor skill's **Messages During A Wait**
 procedure: release the wait as needed within this notification authority, then
@@ -155,7 +174,11 @@ broadcast a pause on all document editing or require globally clean worktrees.
 Observe App chats through native `wait_threads` events when waiting is requested,
 and read the relevant turn or artifact at a decision or review boundary. Retain
 returned cursors; do not repeatedly read status or wrap chat observation in a
-supervised process. A reply that awaits the user is a discussion boundary, not
+supervised process. Read progress together when the user requests a check or a
+real decision/delivery boundary is reached; do not turn observations into a loop
+of new instructions and receipts. Routine preparation that can wait for a normal
+work boundary does not justify interrupting a task's wait.
+A reply that awaits the user is a discussion boundary, not
 completion of all future phases. Do not claim continuous observation after the
 current turn ends or add a resident watcher to provide it.
 
@@ -189,4 +212,6 @@ existing task record or message. A separate handoff document is optional, not a
 required skill or new plan. Authorized bulk chat archival belongs to
 `personal-task-archive`; scratch cleanup belongs to `personal-temporary-work`.
 
+For skill maintenance, use [the two communication scenarios](references/acceptance.md)
+to check these boundaries; they are not a checklist for ordinary project work.
 Read references/source-notes.md only for provenance maintenance.
