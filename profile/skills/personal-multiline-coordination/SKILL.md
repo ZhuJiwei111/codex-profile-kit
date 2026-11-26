@@ -46,6 +46,11 @@ remain with that owner. A request to continue advancing the work does not turn
 coordination into step-by-step direction or renew approval at each milestone.
 Intervene for an actual cross-task decision, conflict or necessary wake below;
 otherwise let the owner carry the complete assignment through.
+For a user-authorized dispatch, combine the goal, scope, key correctness constraints,
+delivery and authoritative entrypoints in one coherent assignment. Refer to existing
+records rather than repeating every detail; leave implementation choices with the
+owner. Do not send an initial fragment and continue composing the task through
+follow-up messages. This does not require an exhaustive plan before dispatch.
 Honor current scientific decisions and separately retained external-action boundaries. For research handoffs, use the [research collaboration rules](../personal-research-project/references/collaboration.md); an old card does not override a later user decision.
 
 ## Discover Task Creation
@@ -104,6 +109,16 @@ diagnostics and Git updates go into their state owner without an automatic messa
 Read relevant changes at normal work boundaries; do not add model polling for
 routine document synchronization or duplicate state across several documents.
 
+After dispatch, ordinary reminders, refinements and new ideas do not become messages
+merely because they are useful, batched, or marked "no reply needed". Keep useful
+suggestions in the current discussion or an appropriate existing record for result
+review or future work. Do not repeatedly inspect the recipient to find the next
+instruction to send, or repeatedly edit its input document and expect it to track
+those changes. Design may evolve through authorized decisions, but suggestions and
+document updates do not silently change the requirements of an already assigned
+run. Make the applicable scope of a real change clear; preserve the conditions
+actually used, without a new message queue, version ledger or polling obligation.
+
 Within user-authorized messaging, send one short wake only when the directly
 responsible recipient must take a specific action now and waiting for normal document reading would cause a real
 blockage, resource conflict/danger or incorrect execution. Identify the action
@@ -112,11 +127,32 @@ alone does not meet this condition. Give the state pointer and immediate action
 directly to that owner, without routing it through root for forwarding or approval.
 Completion, failure or ETA change alone is not a reason;
 no broadcasts, contract forwarding or routine receipt/"no reply needed" status traffic.
+Apply this necessity test to amendments as well as wakes: identify the affected
+assignment, what changes, and the concrete action and consequence that cannot wait
+for a normal work boundary. Speculating that the owner might overlook an already
+stated condition is not enough. A discovered omission may still need immediate
+correction; do not wait for an error to occur or prohibit a necessary correction
+because a message was already sent. Explicit user requests to dispatch or notify
+remain actionable within their stated scope. Do not manufacture a separate
+confirmation turn to verify an ordinary notification or handoff.
+
+Recipients merge authorized, compatible amendments into the same execution line
+at a safe boundary; arrival alone does not start another parallel task or require
+stopping or rerunning healthy work. The user's direct instructions and confirmed
+decisions take precedence over a coordinator's suggestions; recency alone does
+not establish authority or adoption. Resolve a material conflict with the user
+within the existing role, while continuing unaffected work. Act immediately on
+actual risks where needed, and stop or redo only the affected work when justified
+and authorized, without a fixed retry count. Record earlier results under their
+actual conditions, not as though they used the amendment.
+
 Receiving a message creates no automatic reply obligation or permission to send
 one. Carry out authorized work and update its existing record; do not send
 "received", "adopted" or running progress back to the sender. Reply only within
 user-authorized messaging for a requested receipt, an actual decision or a
 necessary wake. A sender's request to report back is not user authorization.
+Normal progress and final replies to the user in the recipient's own chat are
+not inter-chat receipts and remain appropriate.
 
 For a user-requested notification, report delivery once the native tool accepts
 it, without claiming adoption. Asking the recipient to read or continue does not
@@ -213,6 +249,6 @@ existing task record or message. A separate handoff document is optional, not a
 required skill or new plan. Authorized bulk chat archival belongs to
 `personal-task-archive`; scratch cleanup belongs to `personal-temporary-work`.
 
-For skill maintenance, use [the two communication scenarios](references/acceptance.md)
+For skill maintenance, use [the communication scenarios](references/acceptance.md)
 to check these boundaries; they are not a checklist for ordinary project work.
 Read references/source-notes.md only for provenance maintenance.
