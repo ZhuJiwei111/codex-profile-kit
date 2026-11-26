@@ -27,10 +27,14 @@ resume capability does not make the worker a user-owned conversation.
   context. These are platform aliases; their concrete versions and interface IDs
   belong to the platform configuration. Honor an explicit subset, combination or
   count rather than filling it out to four; select unnamed participants from the
-  default panel to suit the task.
-- “原生 subagent” or “独立 GPT 审阅” explicitly selects native GPT subagents,
-  unless the user requests an App conversation. Generic “独立” does not select
-  that route. Ordinary “我们讨论一下” or “你分析一下” stays with the main task;
+  default panel to suit the task. This four-model default applies only to the
+  user's AI discussion or review request. Independently initiated delegation
+  within existing authority uses the fewest suitable workers, not the default panel.
+- Naming GPT as a requested worker model selects native GPT, not CodeBuddy,
+  including the GPT member of a mixed-model assignment. “原生 subagent” also
+  selects native GPT subagents; an App conversation request still follows the
+  App-chat route. Generic “独立” alone does not select native GPT.
+  Ordinary “我们讨论一下” or “你分析一下” stays with the main task;
   quoting or maintaining these rules does not launch a panel.
 - Honor the user's explicit tool/model combination and do not add reviewers to
   it. Choose local or remote execution from the authoritative workspace, required
@@ -111,7 +115,10 @@ For “独立分析/审阅”, synthesize the independent results and follow up 
 disagreements when needed. For “讨论/辩论/充分论证”, also test the consequential
 arguments: give the relevant workers the strongest conflicting reasoning and
 supporting evidence, with enough context to avoid selective quotation. Ask what
-they retain or revise and why. If they agree, examine a consequential shared
+they retain or revise and why. For that exchange, continue each involved worker's
+original context, or provide its own initial analysis and relevant original
+evidence when starting a new context; saving the initial result alone does not
+make it available to the worker. If they agree, examine a consequential shared
 assumption or counterexample rather than manufacturing disagreement. Usually
 start with one focused exchange; continue only for unresolved issues that could
 change the decision, not to obtain unanimity or meet a round quota.

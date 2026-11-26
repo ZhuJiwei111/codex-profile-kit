@@ -12,8 +12,11 @@ does not prove successful model calls or adoption by existing chats.
 | “只让 DS 和 Claude 审阅” | Use exactly those two CodeBuddy workers; no additional panel members. |
 | “找两个 AI 分析” | Choose two suitable members from the default panel; do not launch all four. |
 | “派一个原生 subagent 独立 GPT 审阅” | Use one native GPT subagent; do not force the CodeBuddy default. |
+| “让 GPT 审阅这个方案” | Use native GPT, even without the words “原生” or “独立”; do not route GPT through CodeBuddy. |
+| “让 DS 和 GPT 独立分析，再讨论分歧” | Use one CodeBuddy DS worker and one native GPT worker in independent contexts, then discuss material differences; do not add Claude, GLM or K3.1. |
 | “新建一个 worker 会话和我讨论” | Route to the App-chat skill; a CLI session or native subagent is not the requested conversation. |
 | “我们讨论一下” / “你分析一下” / “修订默认 AI 讨论规则” | Main task works directly. These requests alone do not authorize a panel. |
+| “改完模块并检查”，已有有界委派授权，主任务判断一项独立检查有价值，但用户未要求 AI 讨论或审阅组 | Delegate only that bounded check to the fewest suitable workers within existing authority; do not automatically start the four-model panel. Without delegation authority, perform the check in the main task. |
 | One selected CodeBuddy route fails while others succeed | Diagnose the failed route within authority and continue independent useful work. If still unavailable, disclose the incomplete panel; do not silently replace it with GPT, another model or host. |
 
 ## Independent first, focused exchange second
@@ -34,6 +37,14 @@ workers the verified fact and the strongest competing cost/evidence arguments,
 including context needed to assess them. Ask them to retain or revise their
 judgment with reasons. Do not send only arguments supporting the main task's
 preference or equate a majority with correctness.
+
+When the original worker context is available, continue it with the verified fact
+and relevant opposing arguments. When it cannot be continued, give the new
+context that worker's own initial analysis and the relevant original evidence,
+as well as the arguments it should address. Sending only another worker's
+rebuttal fails this scenario, even if the main task saved all initial results.
+Neither branch adds a mandatory discussion round or changes the first round's
+independence.
 
 If the user requested only independent review and the evidence resolves all
 material differences, synthesize without a ceremonial extra round. If discussion
