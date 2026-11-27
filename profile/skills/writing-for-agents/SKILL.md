@@ -57,6 +57,16 @@ not the user's substantive preferences. State outcomes and the decisions that
 need user input; leave routine authorized implementation choices to the agent.
 Do not encode concrete model versions or require a new ledger for ordinary work.
 
+When combining or replacing instructions, resolve overlaps and conflicts into
+current decision criteria. Organize by the work to be done, with useful alternatives
+and their conditions, rather than preserving old clauses followed by corrections
+or exemptions. Retain valuable styles, templates, examples and evidence boundaries;
+keeping their value does not require keeping their original wording or grouping.
+Source names belong where they help current interpretation, use or attribution.
+Requested before/after comparisons stay in the review deliverable or existing
+history; the operational instructions stand on their own. Describe the subject's
+current behavior, not the process used to merge or revise its instructions.
+
 For an explicitly requested hook change, read [hook maintenance](references/hook-maintenance.md).
 Do not load that reference for ordinary prose or skill edits.
 
@@ -71,3 +81,7 @@ expansion, hidden approval gates, and broken references. Use realistic requests
 to assess a substantial behavior change when such validation is authorized;
 schema checks alone do not establish model behavior. Remove obsolete or
 redundant guidance, but do not delete a real constraint merely to shorten text.
+
+When maintaining instruction-integration behavior, use the
+[integration scenario](references/acceptance.md). It is not a checklist for
+ordinary writing tasks.
