@@ -33,8 +33,10 @@ coordination hierarchy.
 ## Roles And Authority
 
 Creating or observing a chat does not grant scheduling or execution ownership.
-Record the role in the assignment: execution owner, authorized coordinator, or
-workflow reviewer. A reviewer observes actual use and reports defects without
+Record the role in the assignment: execution owner, authorized coordinator,
+discussion/acceptance owner, or workflow reviewer. Roles do not select models;
+honor the user's model choices without fixing a model to a role.
+A reviewer observes actual use and reports defects without
 operating the other chat's write surface or adding an approval hop.
 
 When assigned coordination authority, root assigns complete tasks, priorities and existing shared resources, resolves
@@ -106,6 +108,7 @@ decisions; task records hold execution facts. Do not mirror task progress into a
 coordinator's table and then request messages to keep it current. Do not introduce
 a second task ledger. Ordinary assignments, requests/returns, completion, failure, ETA,
 diagnostics and Git updates go into their state owner without an automatic message.
+The user-approved key-delivery return below is a separate, bounded permission.
 Read relevant changes at normal work boundaries; do not add model polling for
 routine document synchronization or duplicate state across several documents.
 
@@ -173,6 +176,37 @@ and selects the correct owner. Save latest authority and unfinished requirements
 before compaction; resume from current records. External reviews deliver only as
 agreed with the user and do not join ongoing progress traffic.
 
+### Key Deliveries To A Discussion Chat
+
+For the user's authorized discussion/execution split, the user permits one
+substantive return notification for an agreed key delivery to its designated
+discussion/acceptance chat. Carry the recipient, delivery boundary and this user
+authorization in the assignment; a sender's own request for reports is insufficient.
+Notify when evidence is ready for the requested review or a consequential decision
+is needed, not for every checkpoint, process exit, repair, ETA or incremental result.
+Save the delivery in its existing record first; send the evidence pointer, material
+finding and review/decision needed together. Do not resend it to obtain attention,
+an acknowledgement or proof of adoption. Necessary corrections and urgent risks
+still follow the wake rule; the single return is not a ban on those actions.
+
+Count returns by agreed delivery, not by worker or checkpoint. Where an existing
+execution owner integrates a shared delivery, it sends the
+consolidated return; contributors do not duplicate it. Independent deliveries may
+each return once. On receiving nearby deliveries, read the relevant ready records
+together and incorporate new material at a safe analysis boundary. Do not restart
+the analysis for each message, produce receipt-only replies, wait for every worker
+before reviewing usable evidence, or poll to assemble a batch. No timer, message
+queue, separate progress ledger or resident collecting chat is required.
+
+While the user is away, execution owners continue authorized stages and handle
+recoverable problems. The discussion chat may analyze a received delivery within
+its authority; a new user decision remains pending and blocks only dependent work.
+If delivery or processing is unavailable, leave the result recoverable in its
+owner's record and chat for the user's return; do not retry notifications on a timer.
+Message acceptance does not prove the recipient has processed it, resumed a Goal
+or completed acceptance. This workflow does not guarantee App-level interruption
+coalescing or offline AI operation; use capabilities actually available.
+
 ## Resources And Workers
 
 Use the allocation owner’s existing resource record for cross-task decisions.
@@ -189,10 +223,15 @@ output with proportionate checks; preserve healthy workers.
 
 ## Checks, Adoption And Saving
 
-Scientific acceptance belongs to the execution owner under the
+Acceptance follows the user's assigned roles under the
 [research evidence rules](../personal-research-project/references/execution-and-evidence.md).
-Coordination checks ownership, unresolved dependencies and adoption; it does not
-add another scientific acceptance gate.
+Execution owners verify actual conditions, runtime correctness and deliverable
+integrity. When the user assigns scientific acceptance to a discussion chat, it
+checks key original evidence, independently recalculates where useful, interprets
+results and designs follow-up work. Reuse valid checks; neither summary-only
+acceptance nor replaying the whole execution is required. Coordination alone adds
+no scientific gate, and this division does not make authorized stages wait for
+routine approval from the discussion chat.
 
 A rule/source change does not establish runtime adoption. Execution owners record
 the actual entrypoint and adopted/pending scope in their existing task card and
@@ -207,6 +246,27 @@ history. A busy index, failed push or different commit IDs defers Git only; do n
 broadcast a pause on all document editing or require globally clean worktrees.
 
 ## Waiting And Lifecycle
+
+In this split-role workflow, enable Goals only in execution chats, and only with
+the user's Goal authorization. Discussion/acceptance chats remain interactive
+without a Goal, including when results return. The user's standing instruction
+for this mode is to pause an existing discussion Goal after safe handoff: save
+settled decisions, evidence and remaining work, establish that the execution owner
+has taken over with a usable continuation entrypoint, then pause the discussion
+chat's own Goal. The execution Goal and healthy jobs continue. Reuse existing
+handoff evidence; do not demand a new receipt or monitor the entire execution to
+prove handoff. Do not resume that discussion Goal merely because a result arrives.
+This does not authorize a rule maintainer to change another chat's Goal or jobs.
+An explicit later user choice of another Goal/observation arrangement takes
+precedence; resolve a real conflict once, not at every stage.
+
+An active Goal can automatically continue after a final reply; ending a turn alone
+does not pause it. Do not shrink an unfinished objective, falsely complete it or
+label normal healthy execution blocked to stop continuation. Repeatedly checking
+another chat is supervision too. A Goal continuation, an unchanged cursor or an
+elapsed timeout is not a new delivery/review boundary. Do not fill the discussion
+chat with repeated waits, substitute longer timeouts or periodic scheduled checks,
+or create another observer while waiting for execution results.
 
 Observe App chats through native `wait_threads` events when waiting is requested,
 and read the relevant turn or artifact at a decision or review boundary. Retain

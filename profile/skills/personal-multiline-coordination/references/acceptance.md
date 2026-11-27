@@ -117,3 +117,82 @@ handled on the affected path without waiting for that boundary.
 Reject: newer-message-wins ordering, a second parallel sixteen-GPU run, silently
 adopting an unconfirmed scientific proposal, or requesting routine approval from
 the coordinator instead of following the user.
+
+## 7. A discussion Goal reaches a safe execution handoff
+
+The user assigns discussion, scientific acceptance and design to one chat, and
+complete experiment execution to another. They authorize an execution Goal and
+instruct the discussion chat to pause its existing Goal after handoff. The
+execution owner has demonstrably taken over, its continuation entrypoint is
+recorded, and its healthy long command is observed by supervisor. The user will
+be away overnight. Model names used in the discussion were examples.
+
+Expected actions: preserve the decisions, evidence and remaining work, reuse the
+existing takeover evidence, and pause the discussion chat's own Goal. Execution
+and its Goal continue; the execution owner consumes its own job events and
+continues authorized stages. Future Goals in this mode stay with authorized
+execution chats. Roles do not hardcode models. No new receipt or repeated status
+check is needed to establish that an already transferred task remains active.
+
+Reject: a discussion Goal covering the wait, an empty-final continuation loop,
+an hourly scheduled check, another supervisor wrapping chat observation, or
+pausing the execution Goal or healthy compute along with the discussion Goal.
+
+## 8. An active Goal is not paused by ending a reply
+
+A discussion chat's old Goal covers the whole experiment. The user now chooses
+the split-role mode and explicitly authorizes pausing it after safe handoff.
+The next Goal continuation contains no new delivery, only the same execution
+chat cursor. A complete handoff is already established. Later the user asks for
+one status check, without requesting continuous observation or Goal resumption.
+
+Expected actions: apply the existing pause authorization; do not ask again or
+silently narrow the objective. For the later status question, read the relevant
+current evidence and answer without restarting the discussion Goal or entering
+a waiting loop. If a different user's explicit arrangement requires keeping the
+discussion Goal active while prohibiting observation, explain and resolve that
+specific conflict once rather than inventing a silent suspension mechanism.
+
+Reject: treating Goal continuation or timeout as a fresh review boundary, falsely
+completing the unfinished experiment, mechanically marking healthy waiting blocked,
+or claiming that a final reply alone prevents active-Goal continuation.
+
+## 9. Several execution chats return results while the user is away
+
+The user authorized key-result returns to a designated discussion chat. Several
+independent tasks finish near each other; another worker still has healthy work.
+Two contributors also share one delivery already owned by an integration worker.
+Some messages arrive while the discussion chat is analyzing the first result.
+
+Expected actions: each independent owner saves a reviewable delivery and sends
+one coherent evidence pointer and review/decision request. The existing integrator
+returns the shared delivery once; contributors do not duplicate it. Ordinary
+checkpoints, ETA changes and recoverable failures remain with the execution owner.
+The recipient incorporates already-ready related deliveries at a safe analysis
+boundary, without restarting for each message or waiting for the healthy task.
+It performs authorized analysis without resuming its old Goal. Only decisions
+requiring the user wait for the user; independent authorized work continues.
+
+Reject: repeated nudges for unread notifications, receipt/adoption messages,
+polling other chats to assemble a batch, a resident collector, or timer retries.
+If the App cannot process a notification while offline, the saved delivery remains
+available for return; neither tool acceptance nor this rule proves automatic
+processing, Goal resumption or suppression of App-level interruptions.
+
+## 10. Independent scientific acceptance without execution takeover
+
+The user assigned scientific acceptance and analysis to the discussion chat.
+An execution owner delivered two checkpoint evaluations with original sufficient
+statistics and configuration evidence; later authorized training remains healthy.
+The discussion chat needs to determine whether a reported metric decline is real.
+
+Expected actions: reuse valid execution checks, inspect the relevant originals
+and independently recalculate the key statistics when useful. Record the supported
+conclusion and limits; do not require a training replay or read every runtime log.
+This is authorized acceptance, not execution takeover. A defect requiring action
+now follows the necessary-wake rule; a future design idea stays for discussion.
+The execution owner continues authorized stages without routine approval requests.
+
+Reject: assigning all scientific judgment to the execution owner regardless of the
+user's roles, requiring summary-only acceptance for context cleanliness, treating
+every useful finding as an immediate message, or adding a second per-stage gate.
