@@ -196,3 +196,52 @@ The execution owner continues authorized stages without routine approval request
 Reject: assigning all scientific judgment to the execution owner regardless of the
 user's roles, requiring summary-only acceptance for context cleanliness, treating
 every useful finding as an immediate message, or adding a second per-stage gate.
+
+## 11. Distinct results arrive during an unfinished analysis
+
+The discussion chat is explaining a functional-metric decline and owes a supported
+conclusion, alternative explanations and a next-step design. During that analysis,
+two authorized independent owners return different ready deliveries: an embedding
+evaluation and a throughput comparison. Neither invalidates the analysis in
+progress or requires immediate action; another experiment remains healthy.
+
+Expected actions: retain the original question and all unfinished deliverables,
+finish the current analysis unit, then consider the relevant ready evidence
+together. Use each result where it bears on the question; leave unrelated material
+for its appropriate review. Complete the original deliverables rather than turning
+the reply into only summaries of the latest arrivals. Do not wait for the remaining
+experiment, start another Goal or ask workers to confirm receipt. If a necessary
+correction instead invalidates a premise in use, revise that affected analysis now
+and carry the remaining deliverables forward.
+
+Reject: restarting the whole analysis for each message, abandoning the original
+question, repeating a requirements checklist on every arrival, polling to collect
+more results, or adding a timer, queue or collecting chat. Preserving the task is
+an observable behavior requirement, not proof of uninterrupted internal sampling
+or a guarantee that the App batches incoming messages.
+
+## 12. An unverified suspicion and a necessary correction
+
+An execution owner sees a missing-file warning while checking an evaluation. It
+suspects that some scores may be invalid but can inspect the official outputs
+itself; no decision or intervention by the discussion chat is needed now. The
+inspection finds complete valid scores. In a separate case, the owner discovers
+that an already-returned claim of relation success was unsupported: the evidence
+establishes only object-count preservation, and the discussion chat is currently
+using that claim to choose a next experiment. Necessary correction messages are
+authorized.
+
+Expected actions: finish the first check within execution and retain any material
+finding in its existing record. Send no suspicion/checking/resolved message chain;
+at the agreed delivery, return the evidence, supported finding, consequential
+uncertainty and review/decision needed together. In the second case, promptly send
+one necessary correction identifying the earlier relation-success claim, its
+replacement by the narrower object-count finding, the affected result and decision,
+and the supporting evidence. The recipient revises the affected inference and
+continues the original analysis within its authority without a routine receipt.
+
+Reject: concealing a material unresolved uncertainty to make a delivery look final,
+delaying an immediate decision or urgent correction until everything is certain,
+suppressing a correction because the key return was already sent, or merely saying
+"updated" without identifying what is superseded. No fixed message labels or new
+approval step are required; correction wording itself grants no new authority.

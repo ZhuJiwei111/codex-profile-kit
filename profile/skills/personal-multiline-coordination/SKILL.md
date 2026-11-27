@@ -185,15 +185,25 @@ authorization in the assignment; a sender's own request for reports is insuffici
 Notify when evidence is ready for the requested review or a consequential decision
 is needed, not for every checkpoint, process exit, repair, ETA or incremental result.
 Save the delivery in its existing record first; send the evidence pointer, material
-finding and review/decision needed together. Do not resend it to obtain attention,
-an acknowledgement or proof of adoption. Necessary corrections and urgent risks
+finding, consequential uncertainty and review/decision needed together. Ordinary
+progress and suspicions still being checked stay with the execution owner unless
+the recipient must act or decide now under the wake rule. Resolve what the owner
+can before returning a result, rather than sending a suspicion, investigation
+update and resolution separately. Do not resend it to obtain attention, an
+acknowledgement or proof of adoption. Necessary corrections and urgent risks
 still follow the wake rule; the single return is not a ban on those actions.
+When correcting an earlier return, state which prior finding or value is replaced,
+the corrected finding and its affected scope in plain language. A correction does
+not silently replace the assignment or grant new authority.
 
 Count returns by agreed delivery, not by worker or checkpoint. Where an existing
 execution owner integrates a shared delivery, it sends the
 consolidated return; contributors do not duplicate it. Independent deliveries may
-each return once. On receiving nearby deliveries, read the relevant ready records
-together and incorporate new material at a safe analysis boundary. Do not restart
+each return once. On receiving nearby deliveries, preserve the current question
+and unfinished deliverables; finish the current analysis unit before incorporating
+ready evidence at a safe boundary, except where a necessary correction or urgent
+risk makes continuing that unit invalid or unsafe. Read relevant ready records
+together; arrival alone does not replace the original task. Do not restart
 the analysis for each message, produce receipt-only replies, wait for every worker
 before reviewing usable evidence, or poll to assemble a batch. No timer, message
 queue, separate progress ledger or resident collecting chat is required.
