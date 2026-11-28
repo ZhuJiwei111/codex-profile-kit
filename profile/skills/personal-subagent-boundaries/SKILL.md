@@ -23,13 +23,13 @@ resume capability does not make the worker a user-owned conversation.
   GPT subagents are also available when suited to the task and authorized tools.
 - “和 AI 讨论”, “让 AI 独立分析/审阅” and requests for several independent AI
   reviewers use CodeBuddy CLI workers. Unless the user specifies models or a
-  count, the default panel is DS, Claude, GLM and K3.1, each in an independent
-  context. These are platform aliases; their concrete versions and interface IDs
-  belong to the platform configuration. Honor an explicit subset, combination or
-  count rather than filling it out to four; select unnamed participants from the
-  default panel to suit the task. This four-model default applies only to the
-  user's AI discussion or review request. Independently initiated delegation
-  within existing authority uses the fewest suitable workers, not the default panel.
+  count, read the enabled members from the [shared model registry](references/model-registry.md),
+  each in an independent context. The platform registry owns model IDs and default panel
+  membership; do not infer a fixed count or restore disabled members to fill it.
+  Honor explicit models, combinations and counts; select unnamed participants
+  from enabled rows to suit the task. This default applies only to the user's AI
+  discussion or review request. Independently initiated delegation within existing
+  authority uses the fewest suitable workers, not the default panel.
 - Naming GPT as a requested worker model selects native GPT, not CodeBuddy,
   including the GPT member of a mixed-model assignment. “原生 subagent” also
   selects native GPT subagents; an App conversation request still follows the
