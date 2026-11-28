@@ -30,6 +30,19 @@ it stops at that boundary. Do not apply a bounded worker's no-user-questions rul
 to this interactive owner. One interactive chat does not require a multi-role
 coordination hierarchy.
 
+## Parallel Topic Discussions
+
+When organizing parallel topic discussions, first agree the shared premises and
+outline with the user. Within authorized chat creation, prefer fresh interactive
+chats carrying the outline, key reasons and relevant source materials. Distinguish
+confirmed choices from open questions; read related original discussion as needed
+rather than routinely carrying or rereading the entire history. Topic chats
+proceed in parallel and discuss their topics directly with the user.
+
+Keep the shared direction and remaining topics recoverable in the existing
+discussion or records. Handle outline changes and cross-topic conflicts when they
+materially arise, using the existing authority and communication boundaries.
+
 ## Roles And Authority
 
 Creating or observing a chat does not grant scheduling or execution ownership.

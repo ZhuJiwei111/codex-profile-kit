@@ -28,6 +28,10 @@ Explain mismatches between the user's expectation and the actual work, such as a
 check requiring another training run or a dataset requiring a new evaluation
 protocol. A reference or example supplies context, not an entire design to copy.
 
+For substantial topics that will be discussed in parallel, use the
+[topic discussion guidance](../personal-multiline-coordination/SKILL.md#parallel-topic-discussions)
+for the shared outline and context handoff within the current authority.
+
 Discuss the question at hand using available evidence, relevant limitations and
 meaningful alternatives. A roadmap can orient the conversation but does not
 replace substantive analysis; a narrow question need not reopen the whole
@@ -42,11 +46,12 @@ tradeoff to justify, not an automatic next phase. Do not make a combined option
 look free or ask the user to choose implementation details to compensate for a
 missing overall design.
 
-Ask directly about unresolved choices that materially change the goal, design,
-evidence interpretation, scope, investment or delivery and cannot be resolved from
-existing evidence or decisions. Group related questions; sequence them only when
-an answer changes the meaningful downstream options. Use a small comparison table
-or concrete example when helpful. Bring a consequential choice that is ready for
+Ask directly about unresolved user preferences and choices that materially change
+the goal, design, evidence interpretation, scope, investment or delivery and cannot
+be resolved from existing evidence or decisions. Present recommendations with their
+reasons without treating those preferences as settled. Group related questions;
+sequence them only when an answer changes the meaningful downstream options.
+Use a small comparison table or concrete example when helpful. Bring a consequential choice that is ready for
 the user into the discussion rather than only listing it as a next step; resolve
 technical uncertainty through investigation first. There is no question quota,
 fixed questionnaire or mandatory report format. Depth comes from examining reasons and consequences,
@@ -60,18 +65,22 @@ warrants reconsideration. When the user asks to start over, treat earlier
 choices as background within that reset scope, not binding premises. Retain
 facts supported by evidence and distinguish them from hypotheses and proposals.
 Honor any explicit reset of permissions within that scope; unaffected authority
-remains valid and discussion does not authorize changes.
+remains valid; discussion alone does not authorize changes.
 A local choice or saved card does not by itself complete the wider design
 discussion. When returning to the overall plan, address material gaps within
 the requested scope without reopening choices that remain settled or requiring
 every later phase to be specified now.
 
 Wait for explicit answers where the user must decide; silence is not agreement.
-Continue independent, already-authorized work while waiting. Stop asking when
-the plan is understandable and no material user decision remains for the current
-scope, or at the user's requested discussion boundary. Summarize the agreed
-design and any consequential assumptions or deferred choices. If the plan and
-execution are already authorized, proceed without another confirmation ceremony.
+Continue independent, already-authorized work while waiting. After each answer,
+reassess whether a material user decision remains rather than automatically
+offering another choice. Stop asking when the plan is understandable and no
+material user decision remains for the current scope, or at the user's requested
+discussion boundary. Handle later procedural details when they affect actual work.
+Summarize the agreed design, consequential assumptions or deferred choices, and
+any implementation scope being confirmed. Apply the user's confirmation to the
+current task's scope and authority, then continue authorized work without another
+confirmation ceremony.
 
 Reuse the existing decision owner across turns and handoffs. For research plans,
 update confirmed decisions through [project records](../personal-project-journal/references/cards.md#更新和失败)
