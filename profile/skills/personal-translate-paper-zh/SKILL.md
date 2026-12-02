@@ -194,7 +194,7 @@ python3 /resolved/skill/directory/scripts/fix_cjk_emphasis.py \
 - Remove citation markers from Chinese translation paragraphs. This includes forms such as `[1]`, `[12, 15]`, `(Smith et al., 2024)`, `Smith et al. (2024)`, `\cite{...}`, and superscript-style citation markers when they are clearly citations.
 - Do not invent citations in Chinese translations.
 - Keep URLs unchanged and untranslated wherever they appear in body text, captions, footnotes, or tables.
-- Omit the references/bibliography section from the final `.zh.md` by default. Stop before sections titled `References`, `Bibliography`, `Works Cited`, or equivalent. Include references only if the user explicitly asks.
+- Omit only the references/bibliography section from the final `.zh.md` by default. After sections titled `References`, `Bibliography`, `Works Cited`, or equivalent, resume at the next content section; appendices and supplementary material after the bibliography remain in the requested translation scope and fidelity checks. Include references only if the user explicitly asks.
 
 ## Math and Technical Notation
 
@@ -233,7 +233,7 @@ For long PDFs:
 2. Translate into the same output file section by section.
 3. Keep an internal terminology list and apply it consistently.
 4. Periodically compare headings and paragraph counts against the extracted text.
-5. If the context window is too small to finish in one pass, save the partial `.zh.md`, report the completed range, and continue from the next section when resumed.
+5. Save completed sections and a precise continuation point before context compaction, then continue from the next section until the requested scope is complete. Context length is not a reason to return a partial translation and wait for the user. Stop only at the user's requested boundary or a concrete blocker, reporting the completed and remaining scope.
 
 ## Final Check
 

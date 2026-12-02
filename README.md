@@ -27,64 +27,71 @@ active profile 不是反向导出源。
   许可证；实际部署内容仍位于 `profile/` 并由 manifest 精确列出。
 - `archive/`：保留本次重构前的旧实现，不部署到 active profile。
 
-仓库不管理 live `memories/MEMORY.md`、`model_reasoning_effort`、`service_tier`、
+仓库不管理 live `memories/MEMORY.md`、`model`、`model_reasoning_effort`、`service_tier`、
+`memories.generate_memories`、
 `HOST_LOCAL.md`、连接合同、credentials、auth/session/history、trust、cache、
 其他插件的安装与认证、全局 MCP 配置、sandbox、TUI、项目配置和其他未列出的 `config.toml`
-键。前三项是会在同步后继续变化的主机/产品运行时状态；已有值保持原样。
-同步器不覆盖或删除 `service_tier`，启动配置 API 时也不临时改成 `fast`。
+键。默认模型、推理强度、服务等级与记忆生成开关由 App／当前主机管理；
+同步和失败回滚均保留其已有值，缺省时也不补写。读取已有记忆的
+`memories.use_memories` 仍属于 portable 偏好。同步器启动配置 API 时不临时
+修改这些主机设置。
 
-## 使用
+## 日常维护与定向部署
 
 需要 Python 3.11+、当前 Codex CLI，以及 `HOST_LOCAL.md` 中记录的主机 Python
 环境。先把该主机的准确解释器设为 `PROFILE_PYTHON`，并在同一轮
-`preview/check/apply` 中保持不变：
+`preview/apply/check` 中保持不变。日常 skill 或 AGENTS 修改使用 manifest 的精确
+条目，只部署本次已授权的范围：
 
 ```bash
 PROFILE_PYTHON=/absolute/path/from/HOST_LOCAL
-"$PROFILE_PYTHON" scripts/profile_sync.py preview
-"$PROFILE_PYTHON" scripts/profile_sync.py check
-"$PROFILE_PYTHON" scripts/profile_sync.py apply
+"$PROFILE_PYTHON" scripts/profile_sync.py preview --path skills/personal-project-journal
+"$PROFILE_PYTHON" scripts/profile_sync.py apply --path skills/personal-project-journal
+"$PROFILE_PYTHON" scripts/profile_sync.py check --path skills/personal-project-journal
 ```
 
-完整同步另通过 Codex CLI 检查并按需安装本仓库的 `personal-long-job-supervisor@profile-kit` 和登记其 marketplace；该插件自带的 MCP 配置随包提供。
+`--path` 可重复，接受经审阅的未提交源，仅处理选中的文件或树，不触碰配置叶子和
+插件。局部部署不要求为此提交 Git；暂存、提交、推送和 PR 分别沿用户授权处理。
+
+修改受管 skill 前，先比较相关源文件与安装副本，辨明已有差异和其他任务改动；
+部署前核对同参数 preview，避免覆盖来源不明的 active 编辑。用户明确要求恢复的
+精确 active 改动可审阅后回写源，不因此批量反向导出。未受管的外部 skill 仍沿其
+原维护源处理。
+
+## 同步行为与退役
 
 - `preview`：显示解析后的官方 `$CODEX_HOME`、hook runtime 和精确
   add/change/delete，存在 drift 仍返回 0。
 - `check`：完全一致才返回 0。
-- `apply`：只接受干净、全部提交且具有有效 `HEAD` 的当前 Git worktree，并输出
-  精确 commit。它使用非阻塞的跨平台部署锁覆盖备份、写入、校验与回滚；有变更时建立
+- `apply`：使用非阻塞的跨平台部署锁覆盖备份、写入、校验与回滚；有变更时建立
   `${CODEX_HOME}.profile-sync-backups/<timestamp>/`，逐 leaf 原子替换，配置最后
-  通过 `config/batchWrite` 写入，随后检查；失败时尽力恢复本批已改目标。调用
-  `apply` 本身就是本机部署授权。
+  通过 `config/batchWrite` 写入，随后检查；失败时尽力恢复本批已改目标。定向模式
+  不写配置；完整发布另有下述 Git 状态要求。
 - manifest 中的精确退役项会显示为 `DELETE`，并与普通变更一样先进入上述备份；
-  删除整个受管入口需显式退役。仍列在 manifest 中的受管目录按整树同步：仅安装副本里存在的文件会列为 `DELETE`，应用时先备份再删除。`--path` 选择该目录时规则相同；部署前用相同参数预览。
-
-默认 preview/apply/check 还会调用 `plugin_sync.py` 管理已明确受管的 `personal-long-job-supervisor`；`--profile-only` 仅检查或部署核心 profile。
+  删除整个受管入口需从受管清单移到对应退役清单，并移除源文件，单删源目录不表达
+  退役。`--path` 同样接受精确退役项。仍列在 manifest 中的受管目录按整树同步，
+  仅安装副本里存在的文件也会列为 `DELETE`，部署前核对这些路径。
 
 脚本不提供 target override、active→repo export、Git 写操作、JSON 输出、备份清理
 或永久远程 fan-out。备份和部署锁文件不会自动删除。
 
-## 精确更新与 Git
+## 完整发布与插件更新
 
-局部修改使用重复的 `--path <manifest精确条目>`，例如
-`"$PROFILE_PYTHON" scripts/profile_sync.py apply --path skills/personal-project-journal`。
-`preview`、`check` 使用同一选项。此模式仅处理指定文件或树，不触碰配置及插件；
-允许经审阅的未提交源文件，保留短部署锁、备份、变更检查和失败回滚。
-部署前先核 active/source 已有差异。完整发布仍沿下面的已提交版本流程，
-但 Git 提交必须另有授权；局部部署不会为了满足发布门槛自动提交。
+用户要求完整发布时，使用不带 `--path` 的 `preview/apply/check`。完整 `apply`
+要求干净、已提交且具有有效 `HEAD` 的工作树；先验证和审阅精确 diff，仅在已有 Git
+授权时提交本次文件。没有相应授权时仍可完成已授权的定向部署，不代为提交。
+从 GitHub 更新须先检查本地改动，接受明确、无冲突的版本后再部署；推送另需授权且
+不使用 force。
 
-## 完整发布与 Git
+不带 `--path` 的操作默认还调用 `plugin_sync.py`；`--profile-only` 排除插件。
+插件同步仅管理本仓库的 `profile-kit` marketplace、`personal-long-job-supervisor@profile-kit`
+和精确退役项 `personal-long-job-supervisor@personal`，通过官方 Codex CLI 安装并
+验证新版本后才移除旧 selector。其他插件、marketplace、认证和 trust 不在范围内；
+同名 marketplace 指向不同根时先解决归属，不能直接覆盖。已有消费者（如 DSH
+长作业桥）引用具体安装版本时，更新需核对其实际入口，不能直接删除仍被使用的 cache。
 
-直接修改 portable 源。新变更在部署前：
-
-1. 运行聚焦检查和 `preview`；
-2. 审阅精确 diff；
-3. 精确 stage task-owned paths，并创建 factual local commit；
-4. 从该 commit 执行 `apply` 和 `check`。
-
-只有用户明确要求“提交/同步到 GitHub”时才 non-force push；工具不会自动创建 PR。
-从 GitHub 更新时，先检查本地状态并取得一个明确、无冲突的 portable revision，再
-执行 preview/apply。
+修改配置所有权时，同步调整受管键、portable 值、说明及保留行为检查，不通过改动
+主机自有值来让 check 通过。
 
 ## 验证
 
@@ -97,3 +104,10 @@ PYTHONDONTWRITEBYTECODE=1 \
 Hook definition 改变后，现有 task 仍可能使用启动时加载的旧 definition。先部署新
 definition 和 runner，在 fresh task 中通过 `/hooks` 审阅 trust 并做 dispatch
 检查，再删除仍被旧 task 使用的 runner。Profile sync 不复制或修改 trust state。
+
+插件源码、版本、skill 或 MCP 接线改变时，验证相关实现后安装；安装任务结束后，
+在后续新会话中核对实际加载的 skill 与 MCP 目录。安装任务尚未结束时创建的会话
+可能继承旧目录，不能作为刷新验收。
+
+交付说明本次实质变化、部署范围、检查结果及仍影响使用的未验证项；发生替换或退役时
+给出备份位置。部署与 Git 提交、插件安装及实际加载分别报告。

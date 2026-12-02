@@ -30,11 +30,9 @@ HOOK_COMMAND_PREFIX = "{{PROFILE_SYNC_COMMAND:"
 HOOK_COMMAND_WINDOWS_PREFIX = "{{PROFILE_SYNC_COMMAND_WINDOWS:"
 HOOK_TOKEN_SUFFIX = "}}"
 CONFIG_KEYS = (
-    "model",
     "plan_mode_reasoning_effort",
     "personality",
     "features.memories",
-    "memories.generate_memories",
     "memories.use_memories",
     "features.hooks",
     "features.apps",

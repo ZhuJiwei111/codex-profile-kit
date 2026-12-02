@@ -63,6 +63,36 @@ class ProfileSyncCliTest(unittest.TestCase):
                     config_path, profile_sync.load_toml(PORTABLE_CONFIG)
                 ))
 
+    def test_model_and_memory_generation_remain_host_owned(self) -> None:
+        for model, generate in ((None, None), ("user-choice", True), ("another-choice", False)):
+            with self.subTest(model=model, generate=generate), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory)
+                path = home / "config.toml"
+                content = PORTABLE_CONFIG.read_text(encoding="utf-8")
+                if model is not None:
+                    content = f'model = "{model}"\n' + content
+                if generate is not None:
+                    content = content.replace(
+                        "[memories]\n",
+                        f"[memories]\ngenerate_memories = {str(generate).lower()}\n",
+                    )
+                path.write_text(content, encoding="utf-8")
+                state = profile_sync.compare(home)
+                self.assertFalse(any(change.path.startswith("config.toml:") for change in state.changes))
+                for edits in (
+                    profile_sync.config_edits(state.config_values),
+                    profile_sync.restore_config_edits(profile_sync.load_toml(path)),
+                ):
+                    keys = {edit["keyPath"] for edit in edits}
+                    self.assertNotIn("model", keys)
+                    self.assertNotIn("memories.generate_memories", keys)
+                with mock.patch.object(profile_sync, "validate_hook_runtime"), mock.patch.object(
+                    profile_sync, "write_config"
+                ) as writer:
+                    profile_sync.apply_profile(state)
+                    writer.assert_not_called()
+                self.assertEqual(path.read_text(encoding="utf-8"), content)
+
     def test_resolve_codex_executable_prefers_current_windows_desktop_cache(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             local_app_data = Path(directory)

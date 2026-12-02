@@ -1,11 +1,20 @@
 ---
 name: personal-tencent-remote-execution
-description: Prepare and use Tencent research containers through shared container connections and project bindings, environments, auxiliary CLI workers, GPU resources and platform-exposed services. Use for remote execution, container replacement and resource handoffs; delegate long-job observation to the existing supervisor plugin.
+description: Prepare and use Tencent research containers from Codex or DSH through shared connections, project environments, GPU resources and platform services. Use for remote execution, container replacement and resource handoffs; reuse the existing supervisor for long jobs.
 ---
 
 # 腾讯远端容器与执行
 
 把已授权工作落实到正确的腾讯容器、环境和资源。通用研究组织与 `proj/.local/` 的私有性、Git 忽略归 `personal-research-project`；卡片、TODO、GLOSSARY、JOURNAL 的记录规则归 `personal-project-journal`。本 skill 不维护第二套项目计划或作业状态。
+
+## 控制端与协作入口
+
+Codex 与 DSH 共用本 skill 的容器、环境、资源和服务规则，以及现有连接登记、平台工具和项目记录。主机工具位置从当地 `HOST_LOCAL.md` 入口读取；切换控制端不另建连接配置，也不转移已有任务的属主或授权。
+
+- Codex 的有界委派、AI 讨论与用户会话分别沿 [personal-subagent-boundaries](../personal-subagent-boundaries/SKILL.md) 和 [personal-multiline-coordination](../personal-multiline-coordination/SKILL.md)。
+- DSH 的会话、AgentTeams、成员模型选择和交接沿 `dsh-research-coordination`；从已启用的技能来源加载。仅在工作包确需辅助 CLI 时使用下文的 CLI 入口，不因本 skill 的 Codex 引用再创建另一套 worker。
+
+用户明确指定的模型与委派形式优先；原属主负责验收与后续。长作业沿下文的控制端接续方式，远端执行入口保持共用。
 
 ## 用户常用请求的默认范围
 
@@ -17,7 +26,7 @@ description: Prepare and use Tencent research containers through shared containe
 
 ## 连接与存储
 
-由本机 Codex 通过 SSH 管理远端工作；远端不配置 Codex 任务代理、Codex CLI 或任务桥接服务。远端按实际任务需要保留辅助 CLI、执行环境和 supervisor。
+由本机当前控制端通过 SSH 管理远端工作；远端不配置 Codex 任务代理、Codex CLI 或任务桥接服务。DSH 的会话、Team 和事件桥也留在控制端；远端按实际任务需要保留辅助 CLI、执行环境和 supervisor。
 
 - 按本次请求读取项目连接登记、远端相关 AGENTS 和实际执行入口；继续工作只读变化。dev README 保存当地命令、配置位置与实现，不将具体别名、容器号、挂载路径写死在 skill。
 - 控制端的容器身份、可选目标、默认目标、连接参数和 SSH 配置使用本机共享私有登记，项目在 `proj/.local/` 以软链接引用；项目配置只保留工作树、目标特定目录、项目状态根等特有信息。具体路径、字段和解析由实际平台入口维护，不在 skill 定义第二份 schema。普通命令、交互、新 worker、新服务优先使用本次明确指定的目标，否则读取共享默认目标；据项目配置确定工作目录。认证内容不进入工作记录。
@@ -29,7 +38,7 @@ description: Prepare and use Tencent research containers through shared containe
 
 ## 新容器首次接入
 
-登记本次授权目标，确认可用登录入口、共享盘和项目工作树，沿 dev 的节点解析和 GPU 查询入口读取成员节点及实际卡数，不假定每节点八卡。已有项目免密入口能用就复用；需要设置项目认证时沿授权入口办理。具体配置路径、命令和 Bash 加载方式归 dev README。初始化调用平台统一准备入口，由它组合现有节点分发、环境和保护能力；不让 GPT 每次重新拼装逐节点 hold。普通环境安装和日常加载不隐式接管资源。
+登记本次授权目标，确认可用登录入口、共享盘和项目工作树，沿 dev 的节点解析和 GPU 查询入口读取成员节点及实际卡数，不假定每节点八卡。已有项目免密入口能用就复用；需要设置项目认证时沿授权入口办理。具体配置路径、命令和 Bash 加载方式归 dev README。初始化调用平台统一准备入口，由它组合现有节点分发、环境和保护能力；控制端不每次重新拼装逐节点 hold。普通环境安装和日常加载不隐式接管资源。
 
 1. **接管保护。** 在本次接入的全部成员节点核实际占用，复用已合格保护，为已确认空闲的卡接入现有 hold；这是默认初始化的一部分，不等你再次要求“挂 hold”或先分配科研任务。保护依赖具备后尽早落实，可与不争用资源的环境准备并行，不让空闲卡等整套科研环境装完。实际科研任务或服务已占用的卡沿原属主和保护方式处理，不能叠加普通 holder。复用原生保护入口的实际就绪与覆盖结果，只对缺项或矛盾补检查；进程存在本身不等于保护生效。已占用或未知卡如实列出并沿实际属主处理，不冒充已完成保护。
 2. **准备环境。** 从项目工作树调用现有入口的环境准备模式，并行补齐该容器全部成员节点缺失的项目环境与辅助 CLI；清单由项目配置选择，只有本次明确指定子集时才缩小范围。安装入口在创建环境或下载依赖前显式加载平台维护的包源与网络配置，分发到各节点的非交互执行不依赖交互 shell 或主节点已加载的设置。清单已包含 CLI 就不再单独安装。符合规格的现有环境与共享模型直接复用，模型缺项由对应准备入口处理；修复只覆盖实际失败项，具体命令见 dev README。
@@ -51,11 +60,11 @@ description: Prepare and use Tencent research containers through shared containe
 
 `dev_env.sh` 加载已有环境、配置及命令。缺少目标环境时定位具体缺口；已获环境准备授权就调用项目入口补齐，否则说明所缺依赖和所需授权。非交互任务按自身入口显式加载所需环境；环境准备入口可在目标环境尚未存在时运行。
 
-辅助模型默认通过 CodeBuddy CLI；当地入口与模型简称映射见 dev README。简称、模型名称、实际接口 ID 和默认讨论参与统一由 dev 的 config/cli-models.json 维护，本地与远端沿公共读取入口消费同一来源；用户说 `ds` 时按该配置解析，不在 skill 或每个科研项目复制模型版本。用户显式指定的模型覆盖默认值；未知角色名报错，显式接口 ID 交由原生 CLI 校验，不静默换模型。配置更新只影响新派发，已派发任务按启动选择与实际回执核对，不追溯改写。
+辅助 CLI 使用 CodeBuddy；当地入口与模型简称映射见 dev README。CLI 的简称、模型名称、实际接口 ID 和默认讨论参与统一由 dev 的 config/cli-models.json 维护，本地与远端沿公共读取入口消费同一来源；CLI 请求中的 `ds` 按该配置解析，不在 skill 或每个科研项目复制模型版本。DSH Team 的模型路由仍由 DSH 协作入口解析，不以 CLI 名单替换。用户显式指定的模型覆盖默认值；未知角色名报错，显式接口 ID 交由原生 CLI 校验，不静默换模型。配置更新只影响新派发，已派发任务按启动选择与实际回执核对，不追溯改写。
 
 DS 可承担有界 worker 或讨论，Claude 可承担讨论或审查；不要求每项任务双重审阅。由调用方设置任务实际工作目录，短任务说明走标准输入，大材料按授权路径引用，保留必需原文与原生输出；不把完整多份 skill、整段历史和重复说明一并堆进提示词。工作目录外的授权材料通过原生目录授权提供；范围不适合开放整个目录时，准备仅含所需材料的只读审阅快照。只读审阅限制为读取工具，不通过关闭权限检查解决材料不可见。交付核对实际阅读范围与权限拒绝；必需材料未读到时补齐本次授权范围后继续，不能把部分审阅当作完整验收。
 
-有界委派的任务边界、交付要求与验收复用 [personal-subagent-boundaries](../personal-subagent-boundaries/SKILL.md)，委派形式与审阅者选择仍归该 skill，本节只适配辅助 CLI 调用和模型解析；长期会话协调按需复用 `personal-multiline-coordination`。原属主承担验收与后续。远端辅助 CLI 可显式接受有界工作；不因控制端离线或观察事件自动启动 AI 接班。科研 API 请求使用其已有公共入口，辅助模型默认变化不修改冻结的评测模型或协议。
+委派形式、任务边界、交付要求与验收沿上文的控制端协作入口，本节只适配辅助 CLI 调用和模型解析。远端辅助 CLI 可显式接受有界工作；不因控制端离线或观察事件自动启动 AI 接班。科研 API 请求使用其已有公共入口，辅助模型默认变化不修改冻结的评测模型或协议。
 
 需要指定推理模式时使用当前 CLI 的原生选项，具体用法见 dev README。
 
@@ -63,7 +72,12 @@ DS 可承担有界 worker 或讨论，Claude 可承担讨论或审查；不要�
 
 ## 长作业交给 supervisor
 
-符合已安装插件适用条件的已授权非交互长作业使用 `personal-long-job-supervisor:supervise-long-jobs`；短命令不因远端执行或环境准备而强制使用监督器。读取已安装插件的 `SKILL.md`，远端工作再读插件内 `references/remote-access.md`。依赖新行为前核对控制端和远端实际执行版本，不以候选维护源代替已部署契约，也不热改健康作业已加载的 worker。插件负责启动请求身份、脱离 SSH 的执行、健康采样、日志、持久事件、确认及观察恢复；本 skill 只负责腾讯目标、工作树、环境和资源适配，不另实现任何一项。
+符合已安装 supervisor 适用条件的已授权非交互长作业复用其启动与观察能力；短命令不因远端执行或环境准备而强制使用监督器。
+
+- Codex 使用 `personal-long-job-supervisor:supervise-long-jobs`，沿已安装插件的工具和等待流程接续。
+- DSH 按 `dsh-research-coordination` 和当地 `dsh-long-jobs` README 定位已安装 supervisor 与主机 Python，通过 Shell 调用其启动 CLI，再用 `dsh_long_job` 绑定真实 job。成员的通知与确认归属沿该 DSH 流程；不调用 Codex 专用 MCP 等待工具，也不另建轮询或调度器。
+
+两端读取实际采用版本的 supervisor `SKILL.md`，远端工作再读其 `references/remote-access.md`，复用启动身份、监控和远端访问契约；事件等待与交付采用上述宿主入口。依赖新行为前核对控制端和远端实际执行版本，不以候选维护源代替已部署契约，也不热改健康作业已加载的 worker。supervisor 负责启动请求身份、脱离 SSH 的执行、健康采样、日志和持久事件；本 skill 只负责腾讯目标、工作树、环境和资源适配。
 
 共享容器登记、共享默认目标与项目工作树由本平台适配解析；插件专属配置按其接口填写，不另定义字段。原生 job 记录唯一保存运行事实，本地定位由插件生成，可重建；卡片只引用结果和必要入口。插件运行目录可清理；其中仍需持久引用的证据，在清理前移交原任务产物位置并更新引用，不把运行目录当作实验归档。
 
@@ -84,6 +98,8 @@ DS 可承担有界 worker 或讨论，Claude 可承担讨论或审查；不要�
 需要预计何时可调度时，区分本任务还卡、已排后继结束后可再次分配、整项作业完成和容器到期。按当前进度、实测速率及已排后继给出预计时间，注明观察时间和关键假设。缺少后继速率可参考可比工作；仍无法估计时说明缺什么、到哪个节点能更新。队列或进度明显变化时修订。预计时间不构成预留或交接授权。
 
 显存、设备利用率、进程名称、节点不可达都不能单独证明空闲或归属；缺乏证据的卡不计可用。GPU 进程映射不完整时，继续核相关任务原生记录、实际进程或产物，能确认的归属照实说明，不能只报 unknown 就结束已要求的调查。仍无法确认的只限制对应资源操作。设备利用率含保护负载，科研进展看真实任务或服务请求；只有 holder 的卡是受保护的空闲资源，不等于科研忙碌，是否可分配仍依资源边界。
+
+训练启动或 checkpoint 恢复时，按[训练参数与执行布局](../personal-research-project/references/execution-and-evidence.md#训练参数与执行布局)在已授权资源内选择卡数，不将历史卡数固化为资源要求；运行后默认保持布局。
 
 原属主在独占域内直接接续已授权阶段。已有明确跨任务交接安排和可执行入口时，释放后直接按安排交接，不再等协调者重新批准；争用、优先级冲突、跨授权范围或科学变化才协调。充分利用资源是让就绪的已授权工作取得资源，不为填满 GPU 新增实验、样本或改变冻结训练配置，也不为扩容强迁不支持弹性的健康任务。为同一任务加卡前，确认入口支持并行扩容，辅助进程沿用同一原子队列、领取机制和样本标识，避免重复写出。
 

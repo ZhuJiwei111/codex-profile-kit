@@ -12,7 +12,6 @@ trees = [
   "skills/grilling",
   "skills/personal-evidence-debugging",
   "skills/personal-multiline-coordination",
-  "skills/personal-profile-sync",
   "skills/personal-project-journal",
   "skills/personal-research-project",
   "skills/personal-tencent-remote-execution",
@@ -44,6 +43,7 @@ retired_files = [
 ]
 
 retired_trees = [
+  "skills/personal-profile-sync",
   "skills/nature-academic-search",
   "skills/nature-citation",
   "skills/nature-data",

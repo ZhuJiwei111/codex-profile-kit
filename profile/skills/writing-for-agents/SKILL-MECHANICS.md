@@ -18,8 +18,9 @@ policy:
 ```
 
 The default is true. False prevents implicit selection based on the prompt;
-explicit `$skill-name` invocation remains available. Use manual invocation for
-workflows the user should deliberately select. Keep name, directory, description,
+explicit `$skill-name` invocation remains available. Preserve existing invocation
+policy; make a new skill explicit-only when the user requests that behavior,
+rather than inferring it from an action's permission requirements. Keep name, directory, description,
 and default_prompt references consistent.
 
 Imported Claude `disable-model-invocation` fields are historical compatibility

@@ -1,4 +1,3 @@
-model = "gpt-6.1-sol"
 plan_mode_reasoning_effort = "medium"
 personality = "pragmatic"
 
@@ -9,7 +8,6 @@ apps = true
 code_mode.direct_only_tool_namespaces = ["mcp__long_job_supervisor"]
 
 [memories]
-generate_memories = false
 use_memories = true
 
 [apps._default]

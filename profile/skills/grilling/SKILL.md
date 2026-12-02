@@ -52,8 +52,10 @@ be resolved from existing evidence or decisions. Present recommendations with th
 reasons without treating those preferences as settled. Group related questions;
 sequence them only when an answer changes the meaningful downstream options.
 Use a small comparison table or concrete example when helpful. Bring a consequential choice that is ready for
-the user into the discussion rather than only listing it as a next step; resolve
-technical uncertainty through investigation first. There is no question quota,
+the user into the discussion rather than only listing it as a next step. Resolve
+discoverable facts first. When an effect needs experimental evidence for the
+current decision, state the uncertainty and propose a bounded comparison rather
+than asking the user to predict the outcome. There is no question quota,
 fixed questionnaire or mandatory report format. Depth comes from examining reasons and consequences,
 not exhausting hypothetical branches.
 

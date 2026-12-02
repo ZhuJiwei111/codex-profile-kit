@@ -63,29 +63,6 @@ class ProfileContractTest(unittest.TestCase):
             if description.group(1).startswith("Manual only."):
                 self.assertIn("allow_implicit_invocation: false", metadata)
 
-    def test_profile_sync_reports_material_file_contents(self) -> None:
-        profile_sync_skill = (
-            PROFILE / "skills" / "personal-profile-sync" / "SKILL.md"
-        ).read_text(encoding="utf-8")
-        prose = " ".join(profile_sync_skill.split())
-
-        for contract in (
-            "orchestrate both the core profile and `scripts/plugin_sync.py` in that single command",
-            "personal-long-job-supervisor@profile-kit",
-            "personal-long-job-supervisor@personal",
-            "Preserve every other marketplace",
-            "material contents of the reviewed diff",
-            "actual rules, behavior, configuration keys, or managed entries",
-            "When `AGENTS.md` changes",
-            "When `profile-manifest.toml` changes",
-            "Do not replace this content summary with an abstract objective",
-            "use enough of them to cover every material change",
-            "Finish the installing task before creating the reload-verification task",
-            "created while the installing task is still active",
-            "not fresh reload evidence",
-        ):
-            self.assertIn(contract, prose)
-
     def test_repository_marketplace_owns_the_long_job_plugin(self) -> None:
         self.assertEqual(plugin_sync.validate_source(), plugin_sync.read_json(
             plugin_sync.PLUGIN_ROOT / ".codex-plugin" / "plugin.json"
@@ -107,7 +84,8 @@ class ProfileContractTest(unittest.TestCase):
             leaves["features.code_mode.direct_only_tool_namespaces"],
             ["mcp__long_job_supervisor"],
         )
-        self.assertFalse(leaves["memories.generate_memories"])
+        self.assertNotIn("model", leaves)
+        self.assertNotIn("memories.generate_memories", leaves)
         self.assertTrue(leaves["memories.use_memories"])
         self.assertFalse(leaves["apps._default.enabled"])
         self.assertTrue(

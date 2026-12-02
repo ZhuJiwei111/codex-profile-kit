@@ -55,12 +55,31 @@ def citation_count(text: str) -> int:
 
 
 def source_blocks(text: str) -> list[str]:
-    text = re.split(
-        r"^#{1,3}\s+\**(?:References|Bibliography)\b",
-        text,
-        maxsplit=1,
-        flags=re.I | re.M,
-    )[0]
+    # Extracted headings are font-size hints, so their levels need not reflect
+    # the paper's section hierarchy. Resume at the next heading at any level.
+    lines = text.splitlines(keepends=True)
+    retained = []
+    in_references = False
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        heading = re.match(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$", line)
+        width = 1
+        title = heading.group(1) if heading else None
+        if title is None and line.strip() and index + 1 < len(lines):
+            if re.fullmatch(r" {0,3}(?:=+|-+)\s*", lines[index + 1]):
+                title = line.strip()
+                width = 2
+        if title is not None:
+            title = strip_markdown(title)
+            title = re.sub(r"^(?:\d+(?:\.\d+)*[.)]?|[A-Z][.)])\s+", "", title)
+            in_references = bool(re.fullmatch(
+                r"(?:References|Bibliography|Works Cited)\s*[:.]?", title, re.I
+            ))
+        if not in_references:
+            retained.extend(lines[index:index + width])
+        index += width
+    text = "".join(retained)
     blocks = []
     for block in re.split(r"\n\s*\n", text):
         block = block.replace("\n", " ").strip()

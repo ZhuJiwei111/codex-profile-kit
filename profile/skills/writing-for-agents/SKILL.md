@@ -57,6 +57,14 @@ not the user's substantive preferences. State outcomes and the decisions that
 need user input; leave routine authorized implementation choices to the agent.
 Do not encode concrete model versions or require a new ledger for ordinary work.
 
+For workflow improvements, trace the reported behavior to the current rule,
+the instructions actually available to the task, and the relevant tool or
+artifact. Distinguish a missing or conflicting rule from a stale entrypoint,
+an implementation defect, and a failure to follow sufficient guidance. Repair
+the responsible owner; a repeated incident does not by itself justify another
+prohibition. When the cause is uncertain, keep that uncertainty separate from
+the proposed improvement.
+
 When combining or replacing instructions, resolve overlaps and conflicts into
 current decision criteria. Organize by the work to be done, with useful alternatives
 and their conditions, rather than preserving old clauses followed by corrections
@@ -66,6 +74,11 @@ Source names belong where they help current interpretation, use or attribution.
 Requested before/after comparisons stay in the review deliverable or existing
 history; the operational instructions stand on their own. Describe the subject's
 current behavior, not the process used to merge or revise its instructions.
+
+When a draft becomes operational, update its consumers and remove superseded
+operating copies within the authorized scope. A retained historical draft should
+identify its historical role and current entrypoint. Pending user-owned candidates
+remain separate from installed guidance until their agreed adoption point.
 
 For an explicitly requested hook change, read [hook maintenance](references/hook-maintenance.md).
 Do not load that reference for ordinary prose or skill edits.
@@ -77,11 +90,18 @@ implementation is not complete when applicable checks or cause-backed fixes
 remain. Passing checks need no repetition without new changes or concerns.
 
 Review the final instructions for conflicting routes, accidental authority
-expansion, hidden approval gates, and broken references. Use realistic requests
-to assess a substantial behavior change when such validation is authorized;
-schema checks alone do not establish model behavior. Remove obsolete or
-redundant guidance, but do not delete a real constraint merely to shorten text.
+expansion, hidden approval gates, and broken references. Choose validation for
+the changed decision: exercise scripts and actual entrypoints for functional
+changes; use realistic requests and nearby cases that should behave differently
+for substantial instruction changes. An independent evaluator receives the
+request and necessary artifacts before seeing the intended answer or prior
+verdict. Reuse unaffected evidence and stop when the material question is resolved.
 
-When maintaining instruction-integration behavior, use the
-[integration scenario](references/acceptance.md). It is not a checklist for
+Report separately what structural checks passed, what was deployed, and what
+behavior was actually observed. Schema checks or agreement between reviewers do
+not establish adoption by an existing task. Remove obsolete or redundant guidance,
+but do not delete a real constraint merely to shorten text.
+
+When maintaining integration or workflow-improvement behavior, use the
+[maintenance scenarios](references/acceptance.md). They are not a checklist for
 ordinary writing tasks.

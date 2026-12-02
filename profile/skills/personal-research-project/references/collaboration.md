@@ -15,7 +15,7 @@
 
 讨论与执行分开时，执行属主负责完整执行链、运行和产物自检；讨论属主按用户约定核验关键原件、必要时独立复算、解释研究结论。两者复用有效检查，不逐阶段重复验收或增加审批。多个执行会话按可独立交付的任务及实际写面、资源拆分；共享改动交已有整合属主，不另建常驻监督层。
 
-此模式只在获授权的执行会话设置 Goal。已有讨论 Goal 在安全交接后按用户约定暂停，执行 Goal 与健康作业继续；关键成果回交、并发通知处理和暂停边界统一遵循[会话协调](../../personal-multiline-coordination/SKILL.md#waiting-and-lifecycle)及其[成果回交规则](../../personal-multiline-coordination/SKILL.md#key-deliveries-to-a-discussion-chat)。用户离线不阻止执行方接续已授权阶段，也不授权新的研究方向或资源投入。
+此模式只在获授权的执行会话设置 Goal。已有讨论 Goal 在安全交接后按用户约定暂停，执行 Goal 与健康作业继续；关键成果回交、并发通知处理和暂停边界统一遵循[会话协调](../../personal-multiline-coordination/references/lifecycle.md)及其[成果回交规则](../../personal-multiline-coordination/references/communication.md#key-deliveries-to-a-discussion-chat)。用户离线不阻止执行方接续已授权阶段，也不授权新的研究方向或资源投入。
 
 有界 worker 不宣布整体任务完成。交回主任务验收的委派使用 [personal-subagent-boundaries](../../personal-subagent-boundaries/SKILL.md)；用户要求可直接讨论的会话时，无论轮数，均使用 [personal-multiline-coordination](../../personal-multiline-coordination/SKILL.md)。本页只规定何时拆角色和结果归属，不复制通信协议。消息、读日志或登记负责人本身不授予执行权限。
 
